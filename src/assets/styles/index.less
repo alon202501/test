@@ -1,0 +1,54 @@
+/**
+ * 全局样式入口文件
+ * 统一导入所有样式文件，定义全局主题变量和基础样式
+ * 支持亮色/暗色主题切换，提供一致的设计体验
+ */
+
+/* ===== 样式文件导入 ===== */
+/* 按照依赖顺序导入：变量 -> 重置 -> 通用类 */
+@import './variables.less';  /* 导入设计变量（颜色、字体、间距等） */
+@import './reset.less';      /* 导入样式重置，消除浏览器默认样式差异 */
+@import './common.less';     /* 导入通用原子化样式类 */
+
+/* ===== 亮色主题（默认主题） ===== */
+/* 定义 CSS 自定义属性，支持动态主题切换 */
+:root {
+  --primary-color: #1890ff;        /* 主色调 - 蓝色 */
+  --success-color: #52c41a;        /* 成功色 - 绿色 */
+  --warning-color: #faad14;        /* 警告色 - 橙色 */
+  --error-color: #f5222d;          /* 错误色 - 红色 */
+  --text-color: #000000d9;         /* 主要文字颜色 - 深色 */
+  --text-color-secondary: #00000073; /* 次要文字颜色 - 中等深色 */
+  --border-color: #d9d9d9;         /* 边框颜色 - 浅灰色 */
+  --background-color: #ffffff;     /* 背景颜色 - 白色 */
+}
+
+/* ===== 暗色主题 ===== */
+/* 通过 data-theme 属性切换，覆盖默认的 CSS 变量值 */
+[data-theme='dark'] {
+  --primary-color: #177ddc;        /* 主色调 - 深蓝色（暗色模式下的蓝色） */
+  --success-color: #49aa19;        /* 成功色 - 深绿色 */
+  --warning-color: #d89614;        /* 警告色 - 深橙色 */
+  --error-color: #dc4446;          /* 错误色 - 深红色 */
+  --text-color: #ffffffd9;         /* 主要文字颜色 - 浅色 */
+  --text-color-secondary: #ffffff73; /* 次要文字颜色 - 中等浅色 */
+  --border-color: #434343;         /* 边框颜色 - 深灰色 */
+  --background-color: #141414;     /* 背景颜色 - 深色 */
+}
+
+/* ===== 全局 Body 样式 ===== */
+body {
+  /* 设置系统字体栈，包含 Emoji 字体支持 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  background-color: var(--background-color); /* 使用 CSS 变量，支持主题切换 */
+  color: var(--text-color);                  /* 使用 CSS 变量，支持主题切换 */
+  transition: background-color 0.3s, color 0.3s; /* 主题切换时的平滑过渡动画 */
+}
+
+/* ===== 应用根容器样式 ===== */
+#app {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh; /* 确保应用至少占满整个视口高度 */
+  overflow: hidden;
+}

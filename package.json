@@ -1,0 +1,97 @@
+{
+  "name": "nmjl-web-template",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "基于 Vite + Vue3 + JavaScript 的前端项目模板",
+  "author": "NMJL Team",
+  "license": "MIT",
+  "keywords": [
+    "vue3",
+    "vite",
+    "javascript",
+    "template",
+    "ant-design-vue",
+    "unocss",
+    "pinia",
+    "vue-router"
+  ],
+  "engines": {
+    "node": ">=16.0.0",
+    "pnpm": ">=7.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:test": "vite build --mode test",
+    "build:prod": "vite build --mode prod",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore",
+    "format": "prettier --write src/",
+    "type-check": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@ant-design/icons-vue": "^7.0.1",
+    "@v-c/utils": "^0.0.26",
+    "@vueuse/components": "^10.7.0",
+    "@vueuse/core": "^10.7.0",
+    "ant-design-vue": "^4.2.6",
+    "axios": "^1.6.0",
+    "big.js": "^6.2.1",
+    "dayjs": "^1.11.10",
+    "echarts": "^5.4.3",
+    "echarts-gl": "^2.0.9",
+    "js-cookie": "^3.0.5",
+    "jsencrypt": "^3.5.4",
+    "lodash-es": "^4.17.21",
+    "mitt": "^3.0.1",
+    "nanoid": "^5.1.5",
+    "pinia": "^2.1.7",
+    "qs": "^6.11.2",
+    "sortablejs": "^1.15.0",
+    "vue": "^3.5.12",
+    "vue-router": "^4.2.5",
+    "vxe-table": "^4.5.0",
+    "vxe-table-plugin-element": "^3.0.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^8.56.0",
+    "@iconify-json/ant-design": "^1.1.15",
+    "@iconify-json/carbon": "^1.1.28",
+    "@iconify-json/tabler": "^1.1.101",
+    "@unocss/preset-attributify": "^0.58.0",
+    "@unocss/preset-icons": "^0.58.0",
+    "@unocss/preset-uno": "^0.58.0",
+    "@unocss/preset-wind": "^0.58.0",
+    "@vitejs/plugin-vue": "^4.5.2",
+    "dotenv": "^16.3.1",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.2",
+    "eslint-plugin-vue": "^9.19.2",
+    "less": "^4.2.0",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3",
+    "unocss": "^0.58.0",
+    "unocss-preset-antd": "^0.0.1",
+    "unocss-preset-chinese": "^0.0.1",
+    "unplugin-auto-import": "^0.17.2",
+    "unplugin-vue-components": "^0.26.0",
+    "vite": "^5.0.8",
+    "vite-plugin-vue-devtools": "^7.0.0",
+    "vue-tsc": "^1.8.25"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "ignoreMissing": [
+        "@algolia/client-search",
+        "search-insights"
+      ]
+    }
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}

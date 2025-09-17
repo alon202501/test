@@ -1,0 +1,501 @@
+/**
+ * 通用样式类文件
+ * 提供常用的原子化 CSS 类，用于快速布局和样式设置
+ * 基于 Tailwind CSS 和 Ant Design 的设计理念
+ * 遵循 BEM 命名规范和语义化原则
+ */
+
+/* ===== Flexbox 布局相关样式 ===== */
+/* 基础 flex 容器 */
+.flex {
+  display: flex; /* 设置为 flex 容器 */
+}
+
+/* flex 居中布局 - 水平垂直都居中 */
+.flex-center {
+  display: flex;
+  align-items: center;     /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+}
+
+/* flex 两端对齐布局 - 常用于导航栏、工具栏 */
+.flex-between {
+  display: flex;
+  align-items: center;           /* 垂直居中 */
+  justify-content: space-between; /* 两端对齐，中间平分 */
+}
+
+/* flex 环绕对齐布局 - 元素均匀分布 */
+.flex-around {
+  display: flex;
+  align-items: center;          /* 垂直居中 */
+  justify-content: space-around; /* 环绕对齐，元素周围有相等空间 */
+}
+
+/* flex 纵向布局 */
+.flex-column {
+  display: flex;
+  flex-direction: column; /* 主轴方向为纵向 */
+}
+
+/* flex 换行 */
+.flex-wrap {
+  flex-wrap: wrap; /* 允许 flex 项目换行 */
+}
+
+/* flex 项目占满剩余空间 */
+.flex-1 {
+  flex: 1; /* 等同于 flex: 1 1 0%，占满剩余空间 */
+}
+
+/* ===== 文本对齐相关样式 ===== */
+/* 文本居中对齐 */
+.text-center {
+  text-align: center; /* 文本水平居中 */
+}
+
+/* 文本左对齐 */
+.text-left {
+  text-align: left; /* 文本左对齐（默认值） */
+}
+
+/* 文本右对齐 */
+.text-right {
+  text-align: right; /* 文本右对齐 */
+}
+
+/* ===== 文本溢出处理样式 ===== */
+/* 单行文本省略 - 超出部分显示省略号 */
+.text-ellipsis {
+  overflow: hidden;        /* 隐藏溢出内容 */
+  text-overflow: ellipsis; /* 溢出时显示省略号 */
+  white-space: nowrap;     /* 不换行 */
+}
+
+/* 两行文本省略 - 超出两行显示省略号 */
+.text-ellipsis-2 {
+  display: -webkit-box;           /* 使用 WebKit 盒模型 */
+  -webkit-box-orient: vertical;   /* 垂直排列 */
+  -webkit-line-clamp: 2;          /* 限制显示 2 行 */
+  overflow: hidden;               /* 隐藏溢出内容 */
+  text-overflow: ellipsis;        /* 溢出时显示省略号 */
+}
+
+/* 三行文本省略 - 超出三行显示省略号 */
+.text-ellipsis-3 {
+  display: -webkit-box;           /* 使用 WebKit 盒模型 */
+  -webkit-box-orient: vertical;   /* 垂直排列 */
+  -webkit-line-clamp: 3;          /* 限制显示 3 行 */
+  overflow: hidden;               /* 隐藏溢出内容 */
+  text-overflow: ellipsis;        /* 溢出时显示省略号 */
+}
+
+/* ===== 字体大小相关样式 ===== */
+/* 超小字体 - 用于标签、辅助信息 */
+.text-xs {
+  font-size: 12px;
+}
+
+/* 小字体 - 用于次要文本 */
+.text-sm {
+  font-size: 14px;
+}
+
+/* 基础字体 - 用于正文内容 */
+.text-base {
+  font-size: 16px;
+}
+
+/* 大字体 - 用于重要文本 */
+.text-lg {
+  font-size: 18px;
+}
+
+/* 超大字体 - 用于小标题 */
+.text-xl {
+  font-size: 20px;
+}
+
+/* 特大字体 - 用于主标题 */
+.text-2xl {
+  font-size: 24px;
+}
+
+/* ===== 字体粗细相关样式 ===== */
+/* 正常字体粗细 */
+.font-normal {
+  font-weight: 400; /* 正常粗细 */
+}
+
+/* 中等字体粗细 */
+.font-medium {
+  font-weight: 500; /* 中等粗细，常用于按钮文字 */
+}
+
+/* 半粗体 */
+.font-semibold {
+  font-weight: 600; /* 半粗体，用于小标题 */
+}
+
+/* 粗体 */
+.font-bold {
+  font-weight: 700; /* 粗体，用于强调文本 */
+}
+
+/* ===== 文字颜色相关样式 ===== */
+/* 主题色文字 - 用于链接、重要信息 */
+.text-primary {
+  color: var(--primary-color); /* 使用 CSS 变量，支持主题切换 */
+}
+
+/* 成功色文字 - 用于成功状态提示 */
+.text-success {
+  color: var(--success-color); /* 绿色，表示成功、正确 */
+}
+
+/* 警告色文字 - 用于警告状态提示 */
+.text-warning {
+  color: var(--warning-color); /* 橙色，表示警告、注意 */
+}
+
+/* 错误色文字 - 用于错误状态提示 */
+.text-error {
+  color: var(--error-color); /* 红色，表示错误、危险 */
+}
+
+/* 次要文字颜色 - 用于辅助信息 */
+.text-secondary {
+  color: var(--text-color-secondary); /* 较浅的文字颜色，降低视觉权重 */
+}
+
+/* ===== 间距相关样式 ===== */
+/* 外边距重置类 - 用于清除默认外边距 */
+.m-0 {
+  margin: 0; /* 清除所有方向外边距 */
+}
+
+.mt-0 {
+  margin-top: 0; /* 清除顶部外边距 */
+}
+
+.mr-0 {
+  margin-right: 0; /* 清除右侧外边距 */
+}
+
+.mb-0 {
+  margin-bottom: 0; /* 清除底部外边距 */
+}
+
+.ml-0 {
+  margin-left: 0; /* 清除左侧外边距 */
+}
+
+.mx-0 {
+  margin-left: 0;  /* 清除左右外边距 */
+  margin-right: 0;
+}
+
+.my-0 {
+  margin-top: 0;    /* 清除上下外边距 */
+  margin-bottom: 0;
+}
+
+/* 内边距重置类 - 用于清除默认内边距 */
+.p-0 {
+  padding: 0; /* 清除所有方向内边距 */
+}
+
+.pt-0 {
+  padding-top: 0; /* 清除顶部内边距 */
+}
+
+.pr-0 {
+  padding-right: 0; /* 清除右侧内边距 */
+}
+
+.pb-0 {
+  padding-bottom: 0; /* 清除底部内边距 */
+}
+
+.pl-0 {
+  padding-left: 0; /* 清除左侧内边距 */
+}
+
+.px-0 {
+  padding-left: 0;  /* 清除左右内边距 */
+  padding-right: 0;
+}
+
+.py-0 {
+  padding-top: 0;    /* 清除上下内边距 */
+  padding-bottom: 0;
+}
+
+/* ===== 动态间距生成器 ===== */
+/**
+ * 使用 Less 循环生成间距类
+ * 生成 1-16 的间距类，每个单位等于 4px
+ * 例如：.m-1 = margin: 4px, .m-2 = margin: 8px
+ * 支持所有方向的外边距和内边距
+ */
+.generate-spacing(@n, @i: 1) when (@i =< @n) {
+  /* 外边距类 - 所有方向 */
+  .m-@{i} {
+    margin: (@i * 4px); /* 所有方向外边距 */
+  }
+  .mt-@{i} {
+    margin-top: (@i * 4px); /* 顶部外边距 */
+  }
+  .mr-@{i} {
+    margin-right: (@i * 4px); /* 右侧外边距 */
+  }
+  .mb-@{i} {
+    margin-bottom: (@i * 4px); /* 底部外边距 */
+  }
+  .ml-@{i} {
+    margin-left: (@i * 4px); /* 左侧外边距 */
+  }
+  .mx-@{i} {
+    margin-left: (@i * 4px);  /* 左右外边距 */
+    margin-right: (@i * 4px);
+  }
+  .my-@{i} {
+    margin-top: (@i * 4px);    /* 上下外边距 */
+    margin-bottom: (@i * 4px);
+  }
+  
+  /* 内边距类 - 所有方向 */
+  .p-@{i} {
+    padding: (@i * 4px); /* 所有方向内边距 */
+  }
+  .pt-@{i} {
+    padding-top: (@i * 4px); /* 顶部内边距 */
+  }
+  .pr-@{i} {
+    padding-right: (@i * 4px); /* 右侧内边距 */
+  }
+  .pb-@{i} {
+    padding-bottom: (@i * 4px); /* 底部内边距 */
+  }
+  .pl-@{i} {
+    padding-left: (@i * 4px); /* 左侧内边距 */
+  }
+  .px-@{i} {
+    padding-left: (@i * 4px);  /* 左右内边距 */
+    padding-right: (@i * 4px);
+  }
+  .py-@{i} {
+    padding-top: (@i * 4px);    /* 上下内边距 */
+    padding-bottom: (@i * 4px);
+  }
+  
+  /* 递归调用，生成下一个数值的类 */
+  .generate-spacing(@n, (@i + 1));
+}
+
+/* 调用生成器，生成 1-16 的间距类 */
+.generate-spacing(16);
+
+/* ===== 显示隐藏相关样式 ===== */
+/* 完全隐藏元素 - 不占据空间 */
+.hidden {
+  display: none !important; /* 使用 !important 确保优先级 */
+}
+
+/* 隐藏元素但保留空间 */
+.invisible {
+  visibility: hidden; /* 元素不可见但仍占据布局空间 */
+}
+
+/* 显示元素 */
+.visible {
+  visibility: visible; /* 元素可见 */
+}
+
+/* ===== 定位相关样式 ===== */
+/* 相对定位 - 相对于自身原始位置定位 */
+.relative {
+  position: relative; /* 为绝对定位的子元素提供定位上下文 */
+}
+
+/* 绝对定位 - 相对于最近的已定位祖先元素定位 */
+.absolute {
+  position: absolute; /* 脱离文档流，不占据空间 */
+}
+
+/* 固定定位 - 相对于视口定位 */
+.fixed {
+  position: fixed; /* 固定在视口中，不随滚动移动 */
+}
+
+/* 粘性定位 - 结合相对定位和固定定位 */
+.sticky {
+  position: sticky; /* 在滚动到指定位置时变为固定定位 */
+}
+
+/* ===== 宽高相关样式 ===== */
+/* 宽度占满父容器 */
+.w-full {
+  width: 100%; /* 宽度为父容器的 100% */
+}
+
+/* 高度占满父容器 */
+.h-full {
+  height: 100%; /* 高度为父容器的 100% */
+}
+
+/* 宽度占满视口 */
+.w-screen {
+  width: 100vw; /* 宽度为视口宽度的 100% */
+}
+
+/* 高度占满视口 */
+.h-screen {
+  height: 100vh; /* 高度为视口高度的 100% */
+}
+
+/* ===== 圆角相关样式 ===== */
+/* 标准圆角 */
+.rounded {
+  border-radius: 4px; /* 标准圆角，适用于按钮、卡片等 */
+}
+
+/* 小圆角 */
+.rounded-sm {
+  border-radius: 2px; /* 小圆角，适用于紧凑型组件 */
+}
+
+/* 中等圆角 */
+.rounded-md {
+  border-radius: 6px; /* 中等圆角，符合 Ant Design 规范 */
+}
+
+/* 大圆角 */
+.rounded-lg {
+  border-radius: 8px; /* 大圆角，适用于卡片、面板等 */
+}
+
+/* 超大圆角 */
+.rounded-xl {
+  border-radius: 12px; /* 超大圆角，适用于特殊设计需求 */
+}
+
+/* 完全圆形 */
+.rounded-full {
+  border-radius: 50%; /* 完全圆形，适用于头像、图标等 */
+}
+
+/* ===== 阴影相关样式 ===== */
+/* 基础阴影 - 轻微的阴影效果 */
+.shadow {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  /* 双层阴影：主阴影 + 细节阴影，营造自然的深度感 */
+}
+
+/* 中等阴影 - 适中的阴影效果 */
+.shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  /* 适用于卡片、按钮悬停状态等 */
+}
+
+/* 大阴影 - 明显的阴影效果 */
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  /* 适用于模态框、下拉菜单等需要突出的元素 */
+}
+
+/* 无阴影 - 移除阴影效果 */
+.shadow-none {
+  box-shadow: none; /* 完全移除阴影 */
+}
+
+/* ===== 过渡动画相关样式 ===== */
+/* 全属性过渡 - 所有可动画属性都有过渡效果 */
+.transition {
+  transition: all 0.3s ease; /* 0.3秒的缓动过渡，适用于所有属性变化 */
+}
+
+/* 颜色过渡 - 只对颜色相关属性添加过渡 */
+.transition-colors {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  /* 专门针对颜色变化的过渡，性能更好 */
+}
+
+/* 变换过渡 - 只对 transform 属性添加过渡 */
+.transition-transform {
+  transition: transform 0.3s ease; /* 适用于缩放、旋转、位移等变换动画 */
+}
+
+/* ===== 鼠标光标相关样式 ===== */
+/* 手型光标 - 表示可点击 */
+.cursor-pointer {
+  cursor: pointer; /* 鼠标悬停时显示手型，表示元素可点击 */
+}
+
+/* 禁用光标 - 表示不可操作 */
+.cursor-not-allowed {
+  cursor: not-allowed; /* 鼠标悬停时显示禁用图标，表示元素不可操作 */
+}
+
+/* ===== 溢出处理相关样式 ===== */
+/* 隐藏溢出内容 */
+.overflow-hidden {
+  overflow: hidden; /* 隐藏所有方向的溢出内容 */
+}
+
+/* 自动处理溢出 - 需要时显示滚动条 */
+.overflow-auto {
+  overflow: auto; /* 内容溢出时自动显示滚动条 */
+}
+
+/* 强制显示滚动条 */
+.overflow-scroll {
+  overflow: scroll; /* 始终显示滚动条，无论内容是否溢出 */
+}
+
+/* 隐藏水平方向溢出 */
+.overflow-x-hidden {
+  overflow-x: hidden; /* 隐藏水平方向的溢出内容 */
+}
+
+/* 隐藏垂直方向溢出 */
+.overflow-y-hidden {
+  overflow-y: hidden; /* 隐藏垂直方向的溢出内容 */
+}
+
+/* 水平方向自动滚动 */
+.overflow-x-auto {
+  overflow-x: auto; /* 水平方向溢出时显示滚动条 */
+}
+
+/* 垂直方向自动滚动 */
+.overflow-y-auto {
+  overflow-y: auto; /* 垂直方向溢出时显示滚动条 */
+}
+
+/* ===== 用户选择相关样式 ===== */
+/* 禁止文本选择 */
+.select-none {
+  user-select: none; /* 用户无法选择文本，适用于按钮、图标等 */
+}
+
+/* 允许文本选择 */
+.select-text {
+  user-select: text; /* 用户可以选择文本（默认行为） */
+}
+
+/* 点击选择全部文本 */
+.select-all {
+  user-select: all; /* 点击时自动选择所有文本 */
+}
+
+/* ===== 指针事件相关样式 ===== */
+/* 禁用指针事件 */
+.pointer-events-none {
+  pointer-events: none; /* 元素不响应鼠标事件，鼠标事件会穿透到下层元素 */
+}
+
+/* 启用指针事件 */
+.pointer-events-auto {
+  pointer-events: auto; /* 元素正常响应鼠标事件（默认行为） */
+}
